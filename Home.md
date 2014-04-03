@@ -1,3 +1,3 @@
 Welcome to the wikipedia-search wiki!
 
-[[プロジェクトの方針]]
+[[計画概要]]
