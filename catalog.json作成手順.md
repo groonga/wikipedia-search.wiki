@@ -74,6 +74,11 @@
 
 ## 実際のcatalog.json
 
+A〜Cいずれのパターンも、workerとなるノードの構成は同じである。
+また、B案とC案でmasterプロセス専用となるノードはsingle volumeの割り当て先ではないため、catalog.json上には名前が出てこない。
+
+よって、catalog.jsonは全パターン共通で以下の形となる。
+
 <pre>
 {
   "version": 2,
@@ -86,7 +91,7 @@
       "replicas": [
         {
           "dimension": "id",
-          "slicer": "???", ← ordinal-scaled型で整数を引数に取るhash関数名。
+          "slicer": "???", ← ordinal-scaled型で整数を引数に取るスライサー名。
           "slices": [
             {
               "replicas": [
