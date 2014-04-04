@@ -141,7 +141,7 @@ A〜Cいずれのパターンも、workerとなるノードの構成は同じで
  * 以下のパラメータを受け付ける。
    * effectiveDate
    * datasetの定義
-     * dataset名
+     * dataset名（tag名はdataset名のlower caseにする）
      * slicer関数名
      * dimension
      * boundary
