@@ -1,3 +1,10 @@
+## 考え方
+
+fluentd.confについて考えるべき事は少ない。
+
+Droongaにおいてはfluentd.confはfluentdを起動するための最小限の情報のみが含まれており、重要な情報はcatalog.jsonに集約されている。
+よって、ほとんどの部分は決め打ちにしてしまえる。
+
 ## 実際のfluentd.conf
 
     <source>
