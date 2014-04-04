@@ -62,3 +62,55 @@
 +------------------+
 ...
 </pre>
+
+## 実際のcatalog.json
+
+<pre>
+{
+  "version": 2,
+  "effectiveDate": "2013-09-01T00:00:00Z",
+  "datasets": {
+    "<dataset name>": {
+      "nWorkers": 4,
+      "plugins": ["groonga", "crud", "search"],
+      "schema": {...},
+      "replicas": [
+        {
+          "dimension": "_key",
+          "slicer": "hash",
+          "slices": [
+            {
+              "replicas": [
+                {
+                  "volume": {
+                    "address": "192.168.X.11:24224/starbucks.011"
+                  }
+                },
+                {
+                  "volume": {
+                    "address": "192.168.X.12:24224/starbucks.012"
+                  }
+                }
+              ]
+            },
+            {
+              "replicas": [
+                {
+                  "volume": {
+                    "address": "192.168.X.21:24224/starbucks.021"
+                  }
+                },
+                {
+                  "volume": {
+                    "address": "192.168.X.22:24224/starbucks.022"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+</pre>
