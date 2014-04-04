@@ -82,56 +82,54 @@ A〜Cいずれのパターンも、workerとなるノードの構成は同じで
 
 よって、catalog.jsonは全パターン共通で以下の形となる。
 
-<pre>
-{
-  "version": 2,
-  "effectiveDate": "2013-09-01T00:00:00Z",
-  "datasets": {
-    "Wikipedia": {
-      "nWorkers": 4,
-      "plugins": ["groonga", "crud", "search"],
-      "schema": {...},
-      "replicas": [
-        {
-          "dimension": "id",
-          "slicer": "???", ← ordinal-scaled型で整数を引数に取るスライサー名。どんな名前かは未定。
-          "boundary": "???", ← 整数の範囲か閾値。どんな形式かは未定。
-          "slices": [
+    {
+      "version": 2,
+      "effectiveDate": "2013-09-01T00:00:00Z",
+      "datasets": {
+        "Wikipedia": {
+          "nWorkers": 4,
+          "plugins": ["groonga", "crud", "search"],
+          "schema": {...},
+          "replicas": [
             {
-              "replicas": [
+              "dimension": "id",
+              "slicer": "???", ← ordinal-scaled型で整数を引数に取るスライサー名。どんな名前かは未定。
+              "boundary": "???", ← 整数の範囲か閾値。どんな形式かは未定。
+              "slices": [
                 {
-                  "volume": {
-                    "address": "192.168.X.11:24224/wikipedia.011"
-                  }
+                  "replicas": [
+                    {
+                      "volume": {
+                        "address": "192.168.X.11:24224/wikipedia.011"
+                      }
+                    },
+                    {
+                      "volume": {
+                        "address": "192.168.X.12:24224/wikipedia.012"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "volume": {
-                    "address": "192.168.X.12:24224/wikipedia.012"
-                  }
-                }
-              ]
-            },
-            {
-              "replicas": [
-                {
-                  "volume": {
-                    "address": "192.168.X.21:24224/wikipedia.021"
-                  }
-                },
-                {
-                  "volume": {
-                    "address": "192.168.X.22:24224/wikipedia.022"
-                  }
+                  "replicas": [
+                    {
+                      "volume": {
+                        "address": "192.168.X.21:24224/wikipedia.021"
+                      }
+                    },
+                    {
+                      "volume": {
+                        "address": "192.168.X.22:24224/wikipedia.022"
+                      }
+                    }
+                  ]
                 }
               ]
             }
           ]
         }
-      ]
+      }
     }
-  }
-}
-</pre>
 
 ## 自動化の指針
 
