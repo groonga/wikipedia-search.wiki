@@ -17,4 +17,4 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
  * [Chef cookbook](https://github.com/droonga/chef-cookbooks)で、上記の事を決められる（変えられる）ようにする。
  * カスタマイズ済みのChef cookbook（レシピ？）を生成するジェネレータを作るようにする。
-   プロジェクト固有のカスタマイズは、生成されたChef cookbook（レシピ？）を書き換える事で行うことにする。
+ * プロジェクト固有のカスタマイズは、生成されたChef cookbook（レシピ？）を書き換える事で行うことにする。
