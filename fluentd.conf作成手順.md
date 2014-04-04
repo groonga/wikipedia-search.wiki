@@ -1,0 +1,23 @@
+## 実際のfluentd.conf
+
+    <source>
+      type forward
+      port 24224
+    </source>
+    <match wikipedia.message>
+      name localhost:24224/wikipedia
+      type droonga
+    </match>
+    <match output.message>
+      type stdout
+    </match>
+
+## 自動化の指針
+
+ * [[catalog.json作成手順]]と関連している。
+ * fluentd.confとcatalog.jsonを同時に生成する。
+   * 以下のパラメータはcatalog.json用の物を使う。
+     * tag名（datasetのlower case）
+     * fluentdポート番号
+   * fluentd.conf用の情報として以下のパラメータを受け付ける。
+     * （何かあるか？　なければ特になし）
