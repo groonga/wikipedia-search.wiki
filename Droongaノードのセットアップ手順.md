@@ -8,6 +8,6 @@ catalog.jsonに含まれない以下のパラメータが必要である。
    * ログは `/var/log/(username)` のパスにも使う。
  * fluent-plugin-droongaのバージョン
    * `~(username)/engine/` 以下にセットアップする。
-   * rubyのバージョン
+   * rubyのバージョンは、指定がなければその時点の最新安定版とする。
  * express-droongaのバージョン
-   * nodeのバージョン
+   * nodeのバージョンは、指定がなければその時点の最新安定版とする。
