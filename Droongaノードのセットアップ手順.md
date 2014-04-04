@@ -11,3 +11,5 @@ catalog.jsonに含まれない以下のパラメータが必要である。
    * rubyのバージョンは、指定がなければその時点の最新安定版とする。
  * express-droongaのバージョン
    * nodeのバージョンは、指定がなければその時点の最新安定版とする。
+
+[Chef cookbook](https://github.com/droonga/chef-cookbooks)をそのまま使うかどうか。
