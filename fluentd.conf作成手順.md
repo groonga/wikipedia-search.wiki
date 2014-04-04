@@ -29,3 +29,6 @@ Droongaにおいてはfluentd.confはfluentdを起動するための最小限の
      * fluentdポート番号
    * fluentd.conf用の情報として以下のパラメータを受け付ける。
      * （何かあるか？　なければ特になし）
+
+
+[Chef cookbook](https://github.com/droonga/chef-cookbooks)を使うのであれば、上記のパラメータを受け付けるようにする必要がある。
