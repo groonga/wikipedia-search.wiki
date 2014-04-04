@@ -13,4 +13,4 @@ catalog.jsonに含まれない以下のパラメータが必要である。
  * express-droongaのバージョン
    * nodeのバージョンは、指定がなければその時点の最新安定版とする。
 
-[Chef cookbook](https://github.com/droonga/chef-cookbooks)で、上記の事を決められるようにする。
+[Chef cookbook](https://github.com/droonga/chef-cookbooks)で、上記の事を決められる（変えられる）ようにする。
