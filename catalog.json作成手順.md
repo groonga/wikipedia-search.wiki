@@ -70,7 +70,7 @@
   "version": 2,
   "effectiveDate": "2013-09-01T00:00:00Z",
   "datasets": {
-    "Pages": {
+    "Wikipedia": {
       "nWorkers": 4,
       "plugins": ["groonga", "crud", "search"],
       "schema": {...},
@@ -83,12 +83,12 @@
               "replicas": [
                 {
                   "volume": {
-                    "address": "192.168.X.11:24224/pages.011"
+                    "address": "192.168.X.11:24224/wikipedia.011"
                   }
                 },
                 {
                   "volume": {
-                    "address": "192.168.X.12:24224/pages.012"
+                    "address": "192.168.X.12:24224/wikipedia.012"
                   }
                 }
               ]
@@ -97,12 +97,12 @@
               "replicas": [
                 {
                   "volume": {
-                    "address": "192.168.X.21:24224/pages.021"
+                    "address": "192.168.X.21:24224/wikipedia.021"
                   }
                 },
                 {
                   "volume": {
-                    "address": "192.168.X.22:24224/pages.022"
+                    "address": "192.168.X.22:24224/wikipedia.022"
                   }
                 }
               ]
