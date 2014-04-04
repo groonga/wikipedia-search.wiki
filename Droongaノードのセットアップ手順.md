@@ -4,6 +4,7 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
  * ユーザ名
    * セットアップするDroonga専用のユーザを作成するため必要。
+   * ユーザ名は無指定なら droonga とする。指定があるならそちらを使う。（複数バージョン共存のため）
    * `~(username)/` 以下に各種ソフトウェアをセットアップする。
    * ログは `/var/log/(username)` のパスにも使う。
  * fluent-plugin-droongaのバージョン
@@ -12,4 +13,4 @@ catalog.jsonに含まれない以下のパラメータが必要である。
  * express-droongaのバージョン
    * nodeのバージョンは、指定がなければその時点の最新安定版とする。
 
-[Chef cookbook](https://github.com/droonga/chef-cookbooks)をそのまま使うかどうか。
+[Chef cookbook](https://github.com/droonga/chef-cookbooks)で、上記の事を決められるようにする。
