@@ -94,7 +94,8 @@ A〜Cいずれのパターンも、workerとなるノードの構成は同じで
       "replicas": [
         {
           "dimension": "id",
-          "slicer": "???", ← ordinal-scaled型で整数を引数に取るスライサー名。
+          "slicer": "???", ← ordinal-scaled型で整数を引数に取るスライサー名。どんな名前かは未定。
+          "boundary": "???", ← 整数の範囲か閾値。どんな形式かは未定。
           "slices": [
             {
               "replicas": [
