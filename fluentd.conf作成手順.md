@@ -16,8 +16,9 @@
 
  * [[catalog.json作成手順]]と関連している。
  * fluentd.confとcatalog.jsonを同時に生成する。
+   * hostはlocalhostまたは127.0.0.1決め打ちとする。
    * 以下のパラメータはcatalog.json用の物を使う。
-     * tag名（datasetのlower case）
+     * tag名（dataset名のlower case）
      * fluentdポート番号
    * fluentd.conf用の情報として以下のパラメータを受け付ける。
      * （何かあるか？　なければ特になし）
