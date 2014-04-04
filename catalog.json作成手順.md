@@ -77,7 +77,7 @@
       "replicas": [
         {
           "dimension": "_key",
-          "slicer": "hash",
+          "slicer": "Ordinal-scaled",
           "slices": [
             {
               "replicas": [
