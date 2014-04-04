@@ -77,7 +77,7 @@
       "replicas": [
         {
           "dimension": "id",
-          "slicer": "???", <= ordinal-scaled型で整数を引数に取るhash関数名。
+          "slicer": "???", ← ordinal-scaled型で整数を引数に取るhash関数名。
           "slices": [
             {
               "replicas": [
