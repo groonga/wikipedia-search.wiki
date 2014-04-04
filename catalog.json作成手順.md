@@ -70,25 +70,25 @@
   "version": 2,
   "effectiveDate": "2013-09-01T00:00:00Z",
   "datasets": {
-    "<dataset name>": {
+    "Pages": {
       "nWorkers": 4,
       "plugins": ["groonga", "crud", "search"],
       "schema": {...},
       "replicas": [
         {
-          "dimension": "_key",
-          "slicer": "Ordinal-scaled",
+          "dimension": "id",
+          "slicer": "???", <= ordinal-scaled型で整数を引数に取るhash関数名。
           "slices": [
             {
               "replicas": [
                 {
                   "volume": {
-                    "address": "192.168.X.11:24224/starbucks.011"
+                    "address": "192.168.X.11:24224/pages.011"
                   }
                 },
                 {
                   "volume": {
-                    "address": "192.168.X.12:24224/starbucks.012"
+                    "address": "192.168.X.12:24224/pages.012"
                   }
                 }
               ]
@@ -97,12 +97,12 @@
               "replicas": [
                 {
                   "volume": {
-                    "address": "192.168.X.21:24224/starbucks.021"
+                    "address": "192.168.X.21:24224/pages.021"
                   }
                 },
                 {
                   "volume": {
-                    "address": "192.168.X.22:24224/starbucks.022"
+                    "address": "192.168.X.22:24224/pages.022"
                   }
                 }
               ]
