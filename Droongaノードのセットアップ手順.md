@@ -30,3 +30,4 @@ catalog.jsonに含まれない以下のパラメータが必要である。
     % vagrant init ubuntu13.10
     % vagrant up
     % vagrant ssh
+    % exit
