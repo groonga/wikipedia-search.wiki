@@ -22,6 +22,7 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
 ## 実際に行った手順
 
+実験環境としての仮想マシンのセットアップ（vagrant使用、Ubuntu 13.10）
     % vagrant box add ubuntu13.10 http://cloud-images.ubuntu.com/vagrant/saucy/current/saucy-server-cloudimg-amd64-vagrant-disk1.box
     % mkdir testserver
     % cd testserver
