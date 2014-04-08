@@ -1,5 +1,8 @@
 ## 考え方
 
+ * slicer、dimensionなどは既に決まっていて、単にそのルールに従った振り分け先を増やすだけでよい。
+   * Single Volumeをsliceとして追加するか、replicaを2つ以上持つCollection Volumeをsliceとsて追加するかの、どちらかである。
+
 
 ## 手作業での手順
 
