@@ -26,3 +26,5 @@ catalog.jsonに含まれない以下のパラメータが必要である。
     % mkdir testserver
     % cd testserver
     % vagrant init ubuntu13.10
+    % vagrant up
+    % vagrant ssh
