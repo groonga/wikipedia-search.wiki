@@ -24,6 +24,11 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 あらかじめ、[[実験環境（仮想環境）の構築]]に従って、構築対象のノードにあたる仮想環境を用意しておく。
 
 また、https://manage.opscode.com/ にアカウントを作成し、秘密鍵を ~/.chef/(username).pem に保存して `chmod 600 ~/.chef/(username).pem` しておく。
+~/.chef/knife.rb には以下のよう設定しておく。
+
+    client_key               '/home/(username)/.chef/(username).pem'
+    cookbook_path            ['./cookbooks']
+
 
 プロジェクト用のchef cookbooksを作る。
 
