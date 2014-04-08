@@ -22,7 +22,7 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
 ## 実際に行った手順
 
-    % vagrant box add ubuntu13.10 http://cloud-images.ubuntu.com/vagrant/saucy/current/saucy-server-cloudimg-i386-vagrant-disk1.box
+    % vagrant box add ubuntu13.10 http://cloud-images.ubuntu.com/vagrant/saucy/current/saucy-server-cloudimg-amd64-vagrant-disk1.box
     % mkdir testserver
     % cd testserver
     % vagrant init ubuntu13.10
