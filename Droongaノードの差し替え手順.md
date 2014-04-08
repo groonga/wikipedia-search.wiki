@@ -15,6 +15,8 @@
  3. catalog.jsonを全ノードに展開する。（方法は？）
  4. catalog.jsonが有効になった事を確認する。（方法は？）
 
+この点の詳細は[[sliceノード追加手順]]に記載する。
+
 ### replicaの追加
 
  1. catalog.jsonに、対象ノードに対応するsingle volumeの情報を追加した、新しいcatalog.jsonを作成する。
