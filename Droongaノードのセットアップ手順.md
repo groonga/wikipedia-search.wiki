@@ -50,7 +50,7 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
     % vagrant ssh
     % exit
-    % ssh vagrant@${ip} -p 22 -i ~/.vagrant.d/insecure_private_key ubuntu13.10
+    % ssh vagrant@${ip} -p 22 -i ~/.vagrant.d/insecure_private_key
     % exit
     % ssh ubuntu13.10
     % exit
