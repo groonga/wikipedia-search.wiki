@@ -23,7 +23,18 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
 あらかじめ、[[実験環境（仮想環境）の構築]]に従って、構築対象のノードにあたる仮想環境を用意しておく。
 
-chef soloを実験環境にインストールする。
+プロジェクト用のchef cookbooksを作る。
+
+    % knife solo init chef-repo
+    % cd chef-repo
+    % git init
+    % git add .
+    % git commit -m "initial commit"
+
+実験環境にchef soloをインストールし、ノードとして扱えるようにする。
 
     % NODE_HOSTNAME=ubuntu13.10
     % knife solo prepare $NODE_HOSTNAME
+    % git add nodes
+    % git commit -m "add node"
+
