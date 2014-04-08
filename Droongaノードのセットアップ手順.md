@@ -22,6 +22,10 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
 ## 実際に行った手順
 
+仮想マシンのホストとなる環境のセットアップ
+
+    % sudo gem1.9.1 install chef knife-solo
+
 実験環境としての仮想マシンのセットアップ（vagrant使用、Ubuntu 13.10）
 
     % vagrant box add ubuntu13.10 http://cloud-images.ubuntu.com/vagrant/saucy/current/saucy-server-cloudimg-amd64-vagrant-disk1.box
@@ -55,4 +59,5 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 chef soloを実験環境にインストールする。
 
     % vagrant up
+    % knife solo prepare ubuntu13.10
 
