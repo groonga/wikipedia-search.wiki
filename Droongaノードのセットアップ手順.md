@@ -28,6 +28,31 @@ catalog.jsonに含まれない以下のパラメータが必要である。
     % mkdir testserver
     % cd testserver
     % vagrant init ubuntu13.10
-    % vagrant up
+
+設定を書き換えて、固定IPで接続できるようにする。
+
+    % ip=192.168.1.54
+    % net=wlan0
+    % mv Vagrantfile Vagrantfile.bak
+    % cat Vagrantfile.bak | \
+      sed -r -e "s/(^ *)# *(config.vm.network *:bridged)/\1\2, :ip => \"${ip}\", :bridge => \"${net}\"/" \
+      > Vagrantfile
+    % vagrant ssh-config --host ubuntu13.10 | \
+      sed -r -e "s/2222/22/" \ 
+             -e "s/127.0.0.1/${ip}/" \
+      >> ~/.ssh/config
+
+設定ができたか確認する。
+
     % vagrant ssh
     % exit
+    % ssh vagrant@${ip} -p 22 -i ~/.vagrant.d/insecure_private_key ubuntu13.10
+    % exit
+    % ssh ubuntu13.10
+    % exit
+
+
+chef soloを実験環境にインストールする。
+
+    % vagrant up
+
