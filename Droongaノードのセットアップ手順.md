@@ -18,3 +18,8 @@ catalog.jsonに含まれない以下のパラメータが必要である。
  * [Chef cookbook](https://github.com/droonga/chef-cookbooks)で、上記の事を決められる（変えられる）ようにする。
  * カスタマイズ済みのChef cookbook（レシピ？）を生成するジェネレータを作るようにする。
  * プロジェクト固有のカスタマイズは、生成されたChef cookbook（レシピ？）を書き換える事で行うことにする。
+
+
+## 実際に行った手順
+
+    % vagrant box add ubuntu http://cloud-images.ubuntu.com/vagrant/raring/current/raring-server-cloudimg-i386-vagrant-disk1.box
