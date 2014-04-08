@@ -18,6 +18,8 @@
 ## 自動化の指針
 
  * 元のcatalog.jsonと、追加するsliceの指定を与えると、追加後の状態のcatalog.jsonを出力する、というコマンドを作成する？
-   * 与えるパラメータ
-     * どのDatasetか。
+   * 以下のパラメータがある。
+     * 対象はどのDatasetか。
      * Single Volumeの追加か、Collection Volumeの追加かは、ほかのsliceに自動的に合わせる。
+     * ポート番号はほかのsliceに自動的に合わせる。
+     * ホスト名は空欄またはプレースホルダーとする。
