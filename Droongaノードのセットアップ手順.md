@@ -25,4 +25,5 @@ catalog.jsonに含まれない以下のパラメータが必要である。
 
 chef soloを実験環境にインストールする。
 
-    % knife solo prepare ubuntu13.10
+    % NODE_HOSTNAME=ubuntu13.10
+    % knife solo prepare $NODE_HOSTNAME
