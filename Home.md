@@ -4,3 +4,4 @@ Welcome to the wikipedia-search wiki!
  * [[できて欲しい事]]
  * [[手順書概要]]
  * [[実験環境（仮想環境）の構築]]
+ * [[chef cookbookができるまで]]
