@@ -62,3 +62,23 @@ knife soloでその作業ディレクトリを初期化する。
 ノードをセットアップする。
 
     % bundle exec knife solo cook node0
+
+droonga-engineが起動しているかどうかを確認する。
+
+    % ssh node0
+    % git clone https://github.com/droonga/droonga-client-ruby.git
+    % cd droonga-client-ruby
+    % bundle install --path vendor/
+    % vi add.json
+    % cat add.json
+    {
+      "type": "add",
+      "dataset": "Droonga",
+      "body": {
+        "table": "User",
+        "key": "key",
+        "values": {
+        }
+      }
+    }
+    % bundle exec bin/droonga-request --host node0 --port 10031 --tag droonga add.json
