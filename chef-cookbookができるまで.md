@@ -12,6 +12,8 @@ berksをインストールする準備を整え、インストールする。
     # -*- ruby -*-
     source "https://rubygems.org/"
     gem "berkshelf"
+    % git add Gemfile
+    % git commit -m "Add Gemfile"
     % bundle install --path vendor/bundle
 
 依存することになるcookbooksをインストールする準備を整え、インストールする。
@@ -23,6 +25,8 @@ berksをインストールする準備を整え、インストールする。
     local_cookbooks_dir = "vendor/cookbooks"
     cookbook "groonga", :git => "https://github.com/groonga/chef-cookbooks.git", :rel => "groonga"
     cookbook "droonga", :git => "https://github.com/droonga/chef-cookbooks.git", :rel => "droonga"
+    % git add Berksfile
+    % git commit -m "Add Berksfile"
     % bundle exec berks vendor vendor/cookbooks
 
 プロジェクト固有の情報を置いておくcookbookを作成する。
