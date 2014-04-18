@@ -27,12 +27,6 @@ knife soloでその作業ディレクトリを初期化する。
     % git add .chef
     % git commit -m "Add knife solo configuration file"
 
-管理対象のノードを初期化する。  
-この操作により、管理対象のノード用の設定ファイルも自動的に用意される。  
-（ユーザ名、ホスト名は実際のケースに合わせる。ここではあらかじめ準備しておいたVagrantの検証用環境を指定している。）
-
-    % bundle exec knife solo prepare vagrant@node0
-
 依存することになるcookbooksをインストールする準備を整える。
 
     % vi Berksfile
@@ -52,3 +46,9 @@ knife soloでその作業ディレクトリを初期化する。
 プロジェクト固有の情報を置いておくcookbookを作成する。
 
     % knife cookbook create wikipedia-search -o site-cookbooks
+
+管理対象のノードを初期化する。  
+この操作により、管理対象のノード用の設定ファイルも自動的に用意される。  
+（ユーザ名、ホスト名は実際のケースに合わせる。ここではあらかじめ準備しておいたVagrantの検証用環境を指定している。）
+
+    % bundle exec knife solo prepare vagrant@node0
