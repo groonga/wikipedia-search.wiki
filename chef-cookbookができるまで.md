@@ -52,3 +52,13 @@ knife soloでその作業ディレクトリを初期化する。
 （ユーザ名、ホスト名は実際のケースに合わせる。ここではあらかじめ準備しておいたVagrantの検証用環境を指定している。）
 
     % bundle exec knife solo prepare vagrant@node0
+
+ノードに対して、droonga-engineをセットアップするように設定する。
+
+    % vi nodes/node0.json
+    % cat nodes/node0.json
+    {"run_list":["droonga::engine"]}
+
+ノードをセットアップする。
+
+    % bundle exec knife solo cook node0
