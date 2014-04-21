@@ -110,6 +110,35 @@ droonga-engineが起動しているかどうかを確認する。
 droonga-requestに渡すホスト名、ポート番号、タグは設定に合わせる。ホスト名の名前解決ができる状況であれば、--host node0などとしても良い。
 レスポンスが返ってきていれば、Droonga Engineが機能している。
 
+
+### プロジェクト固有のcatalog.jsonを使う
+
+droonga.engine.template.cookbooks['catalog.json']にプロジェクト固有のcookbookの名前を指定する。
+
+    {
+      "droonga":{
+        "engine": {
+          "host": "127.0.0.1",
+          "template": {
+            "cookbooks": {
+              "catalog.json": "wikipediqa-search"
+            }
+          }
+        },
+        "http_server": {
+          "host": "127.0.0.1"
+        }
+      },
+      "run_list": [
+        "droonga::engine",
+        "droonga::http-server",
+        "wikipedia-search"
+      ]
+    }
+
+プロジェクト固有のcookbookのtemplates以下には、catalog.json用のカスタムテンプレートとして使う droonga-engine-catalog.json.erb を設置する
+例：site-cookbooks/wikipedia-search/templates/droonga-engine-catalog.json.erb
+
 ## Droonga HTTP Serverを運用するノードとして設定する
 
 ノードに対して、droonga-http-serverをセットアップするように設定する。
