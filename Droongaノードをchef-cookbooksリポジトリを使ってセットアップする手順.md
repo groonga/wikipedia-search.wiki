@@ -74,7 +74,7 @@ knife soloでその作業ディレクトリを初期化する。
     % cat nodes/node0.json
     {
       "droonga": {
-        "common": {
+        "engine": {
           "host": "127.0.0.1"
         }
       },
@@ -122,14 +122,17 @@ droonga-requestに渡すホスト名、ポート番号、タグは設定に合�
       ]
     }
 
-この時、ホスト名が名前解決できない環境（検証用環境や、ノードの入れ替わりが激しい環境など）では、セットアップが完了した後でそのノード自身が自分に対してメッセージを配送できない。  
-なので、そのノード自身のループバックIPアドレスを、ホスト名の代わりとして使うように設定する。
+この時、ホスト名が名前解決できない環境（検証用環境や、ノードの入れ替わりが激しい環境など）では、セットアップが完了した後でDroonga Engineに対してメッセージを配送できない。  
+なので、HTTP Serverから見た時のDroonga EngineのIPアドレスと、Droonga Engineから見た時のHTTP ServerのIPアドレスを、ホスト名の代わりとして使うように設定する。
 
     % vi nodes/node0.json
     % cat nodes/node0.json
     {
       "droonga": {
-        "common": {
+        "engine": {
+          "host": "127.0.0.1"
+        },
+        "http_server": {
           "host": "127.0.0.1"
         }
       },
