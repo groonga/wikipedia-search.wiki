@@ -74,7 +74,7 @@ knife soloでその作業ディレクトリを初期化する。
     % cat nodes/node0.json
     {
       "droonga": {
-        "engine": {
+        "common": {
           "host": "127.0.0.1"
         }
       },
@@ -105,6 +105,39 @@ droonga-engineが起動しているかどうかを確認する。
         }
       }
     }
-    % bundle exec bin/droonga-request --host node0 --port 10031 --tag droonga add.json
+    % bundle exec bin/droonga-request --host 127.0.0.1 --port 10031 --tag droonga add.json
 
+droonga-requestに渡すホスト名、ポート番号、タグは設定に合わせる。ホスト名の名前解決ができる状況であれば、--host node0などとしても良い。
 レスポンスが返ってきていれば、Droonga Engineが機能している。
+
+## Droonga HTTP Serverを運用するノードとして設定する
+
+ノードに対して、droonga-http-serverをセットアップするように設定する。
+
+    % vi nodes/node0.json
+    % cat nodes/node0.json
+    {
+      "run_list": [
+        "droonga::http-server"
+      ]
+    }
+
+この時、ホスト名が名前解決できない環境（検証用環境や、ノードの入れ替わりが激しい環境など）では、セットアップが完了した後でそのノード自身が自分に対してメッセージを配送できない。  
+なので、そのノード自身のループバックIPアドレスを、ホスト名の代わりとして使うように設定する。
+
+    % vi nodes/node0.json
+    % cat nodes/node0.json
+    {
+      "droonga": {
+        "common": {
+          "host": "127.0.0.1"
+        }
+      },
+      "run_list": [
+        "droonga::http-server"
+      ]
+    }
+
+準備が整ったので、ノードをセットアップする。
+
+    % bundle exec knife solo cook node0
