@@ -1,3 +1,5 @@
+## 共通の準備
+
 まず必要なパッケージをインストールする。
 Ubuntu 12.04LTSの場合は、libgecode-devをあらかじめインストールしておかないとberksのインストールに失敗するようだった。
 
@@ -52,6 +54,8 @@ knife soloでその作業ディレクトリを初期化する。
 （ユーザ名、ホスト名は実際のケースに合わせる。ここではあらかじめ準備しておいたVagrantの検証用環境を指定している。）
 
     % bundle exec knife solo prepare vagrant@node0
+
+## Droonga Engineを運用するノードとして設定する
 
 ノードに対して、droonga-engineをセットアップするように設定する。
 
