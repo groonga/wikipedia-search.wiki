@@ -152,7 +152,8 @@ droonga.engine.template.cookbooks['catalog.json']にプロジェクト固有のc
     }
 
 この時、ホスト名が名前解決できない環境（検証用環境や、ノードの入れ替わりが激しい環境など）では、セットアップが完了した後でDroonga Engineに対してメッセージを配送できない。  
-なので、HTTP Serverから見た時のDroonga EngineのIPアドレスと、Droonga Engineから見た時のHTTP ServerのIPアドレスを、ホスト名の代わりとして使うように設定する。
+なので、HTTP Serverから見た時のDroonga EngineのIPアドレスと、Droonga Engineから見た時のHTTP ServerのIPアドレスを、ホスト名の代わりとして使うように設定する。  
+npmのバージョンが1.3.5とかだとインストール途中でこけてしまうので、npmの新しめのバージョンを指定する。（このあたり、cookbooks側でどうにかできないか？）
 
     % vi nodes/node0.json
     % cat nodes/node0.json
@@ -164,6 +165,9 @@ droonga.engine.template.cookbooks['catalog.json']にプロジェクト固有のc
         "http_server": {
           "host": "127.0.0.1"
         }
+      },
+      "nodejs": {
+        "npm": "1.4.7"
       },
       "run_list": [
         "droonga::http-server"
