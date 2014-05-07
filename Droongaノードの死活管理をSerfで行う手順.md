@@ -209,6 +209,7 @@
 ## Droonga Engineとの連携プラン
 
  * Serfのインストールと起動はChefで自動化しておくのが望ましいか？
+   * 誰かが作ったChef cookbookはある。 https://github.com/bbaugher/serf
  * Serfのイベントハンドラとして機能するコマンドをDroonga Engineの `bin/droonga-handle-serf-event` として含める。
    このコマンドの働きは以下の通りとする。
    * `member-join`, `member-leave`, `member-failed`イベントの受信時：liveなノードのリスト（ファイル）を更新する。
