@@ -58,15 +58,44 @@
         node1  192.168.100.51:7946  alive
         node2  192.168.100.52:7946  alive
 
-## クラスタからの明示的な離脱
+## クラスタからの明示的な離脱と再参加
 
  1. どれか1つのノード（例えばnode1）でSerfのプロセスを終了してみる。
     するとイベントが自動的にメンバーに通知されて、各メンバーが持つメンバーリストが更新される。
  2. 他のノード（node0かnode2）でserf membersしてみる。
     
+        (node0)
         % serf members
         node0  192.168.100.50:7946  alive
         node1  192.168.100.51:7946  left
         node2  192.168.100.52:7946  alive
     
     leftとなっているのが、離脱中のノードである。
+ 3. 離脱したノードで再度Serfを起動する。
+    
+        (node1)
+        % serf agent -node=node1 -bind=192.168.100.51
+    
+    この時点ではまだ、このノードはクラスタに復帰していない。
+    
+        (node0)
+        % serf members
+        node0  192.168.100.50:7946  alive
+        node1  192.168.100.51:7946  left
+        node2  192.168.100.52:7946  alive
+        ----
+        (node1)
+        % serf members
+        node1  192.168.100.51:7946  alive
+    
+ 4. 再度クラスタに参加する。node1から他のノードへserf joinする。
+    
+        (node1)
+        % serf join 192.168.100.50
+    
+ 5. クラスタへの参加に成功したかどうか、serf membersコマンドで確認する。
+    
+        % serf members
+        node0  192.168.100.50:7946  alive
+        node1  192.168.100.51:7946  alive
+        node2  192.168.100.52:7946  alive
