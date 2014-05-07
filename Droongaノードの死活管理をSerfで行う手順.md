@@ -120,3 +120,16 @@
         node0  192.168.100.50:7946  alive
         node1  192.168.100.51:7946  alive
         node2  192.168.100.52:7946  alive
+
+## 任意のメッセージの通知
+
+ 1. クラスタに参加中のノードからイベントを送る。
+    
+        (node0)
+        % serf event "my-event" "my-data"
+    
+    * この時、クラスタに所属しているノードではイベントハンドラに以下の情報が渡される（以下はnode0の場合）。
+      * $SERF_EVENT: `user`
+      * $SERF_USER_EVENT: `my-event`
+      * stdin: `my-data`
+    * 他のノードだけでなく、自分自身にも通知される。
