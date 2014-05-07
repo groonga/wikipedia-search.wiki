@@ -13,7 +13,8 @@
         % wget https://dl.bintray.com/mitchellh/serf/0.5.0_linux_amd64.zip
         % unzip 0.5.0_linux_amd64.zip
         % sudo mv /usr/local/bin/
-    
+
+実際の運用時は、この手順はChefで自動化しておくのが望ましい。
 
 ## Serfの起動
 
