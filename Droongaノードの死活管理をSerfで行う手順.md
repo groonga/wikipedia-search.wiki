@@ -211,7 +211,7 @@
  * Serfのインストールと起動はChefで自動化しておくのが望ましいか？
  * Serfのイベントハンドラとして機能するコマンドをDroonga Engineの `bin/droonga-handle-serf-event` として含める。
    このコマンドの働きは以下の通りとする。
-   * `member-join`, `member-leave`イベントの受信時：liveなノードのリスト（ファイル）を更新する。
+   * `member-join`, `member-leave`, `member-failed`イベントの受信時：liveなノードのリスト（ファイル）を更新する。
    * `user`, `query`イベントの受信時：ノードの死活状態の変更に関するものであった場合、liveなノードのリスト（ファイル）を更新する。
    * ノードのリストのファイル
  * Droonga Engineは、初期状態で、catalog.jsonに記述されているすべてのノードがliveであると想定したliveなノードのリストを持つ。
