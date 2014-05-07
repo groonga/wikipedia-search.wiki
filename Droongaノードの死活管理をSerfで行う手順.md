@@ -37,11 +37,8 @@
                      -log-level=debug
     
     * この時、各ノードではイベントハンドラに以下の情報が渡される（以下はnode0の場合）。
-      * $SERF_EVENT: member-join
-      * stdin:
-        
-            node0 192.168.100.50
-
+      * $SERF_EVENT: `member-join`
+      * stdin: `node0 192.168.100.50`
 
 ## クラスタへの明示的な参加
 
@@ -64,12 +61,8 @@
     * 複数回joinしても問題ない。
       （ただし、既にjoin済みの場合はエラーのイベントが発生するようなので、あるノードへのjoinに失敗したら次のノードにjoinを試みる、といった形でfallbackするのがよさそう。）
     * この時、各ノードではイベントハンドラに以下の情報が渡される（以下はnode0の場合）。
-      * $SERF_EVENT: member-join
-      * stdin:
-        
-            node1 192.168.100.51
-            node2 192.168.100.52
-    
+      * $SERF_EVENT: `member-join`
+      * stdin: `node1 192.168.100.51\nnode2 192.168.100.52`
  2. クラスタへの参加に成功したかどうか、serf membersコマンドで確認する。
     
         % serf members
@@ -82,11 +75,8 @@
  1. どれか1つのノード（例えばnode1）でSerfのプロセスを終了してみる。
     するとイベントが自動的にメンバーに通知されて、各メンバーが持つメンバーリストが更新される。
     * この時、クラスタに残されたノードではイベントハンドラに以下の情報が渡される（以下はnode0の場合）。
-      * $SERF_EVENT: member-leave
-      * stdin:
-        
-            node1 192.168.100.51
-        
+      * $SERF_EVENT: `member-leave`
+      * stdin: `node1 192.168.100.51`
  2. 他のノード（node0かnode2）でserf membersしてみる。
     
         (node0)
@@ -121,11 +111,8 @@
         % serf join 192.168.100.50
     
     * この時、クラスタに残っていたノードではイベントハンドラに以下の情報が渡される（以下はnode0の場合）。
-      * $SERF_EVENT: member-join
-      * stdin:
-        
-            node1 192.168.100.51
-    
+      * $SERF_EVENT: `member-join`
+      * stdin: `node1 192.168.100.51`
  5. クラスタへの参加に成功したかどうか、serf membersコマンドで確認する。
     
         % serf members
