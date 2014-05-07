@@ -213,7 +213,8 @@
    このコマンドの働きは以下の通りとする。
    * `member-join`, `member-leave`, `member-failed`イベントの受信時：liveなノードのリスト（ファイル）を更新する。
    * `user`, `query`イベントの受信時：ノードの死活状態の変更に関するものであった場合、liveなノードのリスト（ファイル）を更新する。
-   * 未解決の課題：ノードのリストのファイルの位置はどうやって指定すればよいか？
+   * ノードのリストのファイルの位置は、以下のようにしてコマンドライン引数で指定する。
+     `serf agent -event-handler="droonga-handle-serf-event --list=/path/to/list-file"`
  * Droonga Engineは、初期状態で、catalog.jsonに記述されているすべてのノードがliveであると想定したliveなノードのリストを持つ。
  * Droonga Engineは、メッセージを配送する必要が生じた時は、メモリ上にあるliveなノードのリストに基づいて配送先を決定する。
  * Droonga Engineは、liveなノードのリスト（ファイル）が書き換えられたことを何らかの方法で検知して、メモリ上にあるliveなノードのリストを破棄し、ファイルから最新のliveなノードのリストを読み込む。
