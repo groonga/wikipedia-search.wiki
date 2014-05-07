@@ -13,3 +13,38 @@
         % wget https://dl.bintray.com/mitchellh/serf/0.5.0_linux_amd64.zip
         % unzip 0.5.0_linux_amd64.zip
         % sudo mv /usr/local/bin/
+    
+
+# Serfの起動
+
+ 1. 各ノードでサービスを起動する。ノード名とバインド先IPアドレスは、自分自身を指す値とする。
+    ここではポート番号の指定を省略しており、Serf既定のポート「7946」が使われる。
+    
+        (node0)
+        % serf agent -node=node0 -bind=192.168.100.50
+        ----
+        (node1)
+        % serf agent -node=node1 -bind=192.168.100.51
+        ----
+        (node2)
+        % serf agent -node=node2 -bind=192.168.100.52
+
+
+# クラスタへの参加
+
+ 1. サービスを起動したコンソールとは別のコンソールで、他のノードのIPアドレスを指定してserf joinを実行する。
+    
+        (node0)
+        % serf join 192.168.100.51
+        % serf join 192.168.100.52
+        ----
+        (node1)
+        % serf join 192.168.100.50
+        % serf join 192.168.100.52
+        ----
+        (node2)
+        % serf join 192.168.100.50
+        % serf join 192.168.100.51
+    
+    join先は、クラスタを構成する自分以外のノードであれば誰でも構わない。
+    （実際の運用時は、catalog.jsonからIPアドレスを収集してくることになる？）
