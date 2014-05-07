@@ -132,7 +132,7 @@
       * $SERF_EVENT: `user`
       * $SERF_USER_EVENT: `my-event`
       * stdin: `my-data`
-    * 他のノードだけでなく、自分自身にも通知される。
+    * 他のノードだけでなく、自分自身にも同時に通知される。
 
 ## 特定ノードへの任意のメッセージの通知
 
@@ -141,8 +141,9 @@
         (node0)
         % serf query -node=node1 "my-event" "my-data"
     
-    * この時、クラスタに所属しているノードではイベントハンドラに以下の情報が渡される（以下はnode1の場合）。
+    * この時、`-node` オプションで指定されたノードではイベントハンドラに以下の情報が渡される（以下はnode1の場合）。
       * $SERF_EVENT: `query`
       * $SERF_USER_QUERY: `my-event`
       * stdin: `my-data`
     * 自分自身にも通知できる。
+    * 関係ないノードには通知されない。
