@@ -5,3 +5,4 @@ Welcome to the wikipedia-search wiki!
  * [[手順書概要]]
  * [[実験環境（仮想環境）の構築]]
  * [[Droongaノードをchef cookbooksリポジトリを使ってセットアップする手順]]
+ * [[Droongaノードの死活管理をSerfで行う手順]]
