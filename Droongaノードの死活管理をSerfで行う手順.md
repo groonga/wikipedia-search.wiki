@@ -14,7 +14,6 @@
         % unzip 0.5.0_linux_amd64.zip
         % sudo mv serf /usr/local/bin/
 
-実際の運用時は、この手順はChefで自動化しておくのが望ましい。
 
 ## Serfの挙動について
 
@@ -150,3 +149,13 @@
     * 自分自身にも通知できる。
     * 関係ないノードには通知されない。
 
+## Droonga Engineとの連携プラン
+
+ * Serfのインストールと起動はChefで自動化しておくのが望ましいか？
+ * Serfのイベントハンドラとして機能するコマンドをDroonga Engineの`bin/handle-serf-event'として含める。
+   このコマンドの働きは以下の通りとする。
+   * `member-join`, `member-leave`イベントの受信時：Droonga Engineのプロセスに対して、liveなノードのリストの更新を促す。
+   * `user`, `query`イベントの受信時：ノードの死活状態の変更に関するものであった場合、Droonga Engineのプロセスに対して、liveなノードのリストの更新を促す。
+ * Droonga Engineは、handle-serf-eventからの通知をトリガーとして、今持っているliveなノードのリストをメモリ上から破棄する。
+   * メッセージを配送する必要が生じた時に、liveなノードのリストがメモリ上にない場合は、`serf members` コマンドを内部で実行して、結果をliveなノードのリストとしてメモリ上に保持する。
+   * メッセージの配送先を決定するときは、メモリ上にあるliveなノードのリストに基づいて配送先を決定する。
