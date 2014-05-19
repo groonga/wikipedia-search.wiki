@@ -56,3 +56,34 @@ catalog.json.2014y05m19d15h30m42s などの名前でバックアップが作成�
     node1% sudo service droonga-engine restart
 
 これで、node2だけのクラスタができた。
+
+## step3: node1からnode2へデータを複製する。
+
+drndumpでデータを複製する。
+
+    node1% drndump --host=192.168.100.51 \
+                   --dataset=Starbacks \
+             droonga-client --host=192.168.100.52
+
+※droonga-requestコマンドが標準入力からjsonsを受け取れる前提。
+
+## step4: node1, node2を元のクラスタに戻す。
+
+catalog.jsonのクラスタ構成を更新する。
+
+    node0% droonga-catalog-add-replicas  --dataset=Starbucks \
+                                         --hosts=192.168.100.52 \
+                                         --catalog=~/droonga/catalog.json
+
+新しいcatalog.jsoを展開する。
+
+    node0% scp catalog.json 192.168.100.51:~/droonga/
+    node0% scp catalog.json 192.168.100.52:~/droonga/
+
+droonga-engineを再起動する。
+
+    node0% sudo service droonga-engine restart
+    node1% sudo service droonga-engine restart
+    node2% sudo service droonga-engine restart
+
+以上でノードの追加は完了である。
