@@ -73,6 +73,15 @@ drndumpでデータを複製する。
 
 ※droonga-requestコマンドが標準入力からjsonsを受け取れる前提。
 
+※step3, step4を1操作で行うコマンドの案
+
+    node1% droonga-replicate --from-host=192.168.100.51 \
+                             --from-port=10031 \
+                             --to-host=192.168.100.52 \
+                             --to-port=10031 \
+                             --datasets=Starbacks \
+                             --tag=starbacks
+
 ## step5: node1, node2を元のクラスタに戻す。
 
 catalog.jsonのクラスタ構成を更新する。
@@ -81,7 +90,7 @@ catalog.jsonのクラスタ構成を更新する。
                                          --hosts=192.168.100.52 \
                                          --catalog=~/droonga/catalog.json
 
-新しいcatalog.jsoを展開する。
+新しいcatalog.jsonを展開する。
 
     node0% scp catalog.json 192.168.100.51:~/droonga/
     node0% scp catalog.json 192.168.100.52:~/droonga/
