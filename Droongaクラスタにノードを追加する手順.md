@@ -27,28 +27,32 @@ node1のdroonga-engineを止める。
 
 この時点で、node1はクラスタから切り離される。
 
-## step2: node1, node2からなるサブクラスタを形成する
+## step2: node1, node2それぞれでサブクラスタを形成する。
 
 node1のcatalog.jsonを更新する。
 
     node1% droonga-catalog-remove-replicas  --dataset=Starbucks \
                                             --hosts=192.168.100.50 \
                                             --catalog=~/droonga/catalog.json
-    node1% sudo service droonga-engine restart
 
 catalog.json.2014-05-19T15-30-42
 catalog.json.2014y05m19d15h30m42s などの名前でバックアップが作成される。
 
-catalog.jsonを展開する。
+    node1% sudo service droonga-engine restart
+
+これで、node1だけのクラスタができた。
+
+※node0はnode1のserfが起動した事を検知するが、何らかの方法で、serfのクラスタには組み込まれない事を検知することにする。
+
+次に、node2だけのクラスタを作る。
 
     node1% scp catalog.json 192.168.100.52:~/droonga/
-
-それぞれのノードでdroonga-engineを起動する。
-
+    node1% droonga-catalog-add-replicas  --dataset=Starbucks \
+                                         --hosts=192.168.100.52 \
+                                         --catalog=~/droonga/catalog.json
     node1% droonga-catalog-remove-replicas  --dataset=Starbucks \
-                                            --hosts=192.168.100.50 \
+                                            --hosts=192.168.100.51 \
                                             --catalog=~/droonga/catalog.json
     node1% sudo service droonga-engine restart
-    node2% sudo service droonga-engine restart
 
-2ノードからなるクラスタを作る。
+これで、node2だけのクラスタができた。
