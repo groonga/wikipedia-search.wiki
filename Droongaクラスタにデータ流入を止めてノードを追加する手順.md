@@ -60,7 +60,7 @@ drndumpでデータを複製する。
 
 catalog.jsonのクラスタ構成を更新する。
 
-    node2% droonga-catalog-modify-replicas  --dataset=Starbucks \
+    node0% droonga-catalog-modify-replicas  --dataset=Starbucks \
                                             --add-hosts=192.168.100.52 \
                                             --remove-hosts="" \
                                             --source=~/droonga/catalog.json \
