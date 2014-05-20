@@ -7,4 +7,5 @@ Welcome to the wikipedia-search wiki!
  * [[Droongaノードをchef cookbooksリポジトリを使ってセットアップする手順]]
  * [[Droongaノードの死活管理をSerfで行う手順]]
  * [[Droongaクラスタにノードを追加する手順]]
+ * [[Droongaクラスタにデータ流入を止めてノードを追加する手順]]
  * [[Droongaクラスタにノンストップでノードを追加する手順]]
