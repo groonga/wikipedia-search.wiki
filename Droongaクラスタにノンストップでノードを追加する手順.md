@@ -22,13 +22,13 @@
 
 ノンストップでもストップ有りでも必要な機能：
 
- * graceful restart
+ * graceful restart：古いプロセスは、新たなメッセージの受け取りは締め切るが、その時点までに受け取っていたメッセージについてはすべて処理を完了させてから、完全にプロセスを終了する。新しいプロセスは、すぐにメッセージの受け取りと処理を始める。
  * droonga-replicate コマンド
    * droonga-requestのstdin対応
 
 ノンストップでの追加のために必要な機能：
 
- * graceful stop
+ * graceful stop：新たなメッセージの受け取りは締め切るが、その時点までに受け取っていたメッセージについてはすべて処理を完了させてから、完全にプロセスを終了する。
  * last message time保持、graceful stop後に出力
  * effective message time保持、セット
  * バッファ機能
