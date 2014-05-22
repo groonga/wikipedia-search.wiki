@@ -104,7 +104,11 @@ droonga-engineは以下の挙動になるよう変更を行っておく。
 
 ## step2: node1をクラスタから切り離す
 
-node1のcatalog.jsonのノード構成を変更し、クラスタから切り離す。
+node1のcatalog.jsonをクラスタから切り離す。
+
+    node1% droonga-graceful-stop --output=~/droonga/last-message-timestamp
+
+node1のノード構成を変更する。
 
     node1% droonga-catalog-modify-replicas  --dataset=Starbucks \
                                             --add-hosts="" \
