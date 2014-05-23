@@ -8,4 +8,3 @@ Welcome to the wikipedia-search wiki!
  * [[Droongaノードの死活管理をSerfで行う手順]]
  * [[Droongaクラスタにデータ流入を止めてノードを追加する手順]]
  * [[Droongaクラスタにノンストップでノードを追加する手順]]
-   * [[droonga-replicateコマンド]]
