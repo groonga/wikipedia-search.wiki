@@ -86,6 +86,7 @@ droonga-engineは以下の挙動になるよう変更を行っておく。
                                             --source=~/droonga/catalog.json \
                                             --output=~/tmp/catalog.json
     node0% scp catalog.json 192.168.100.52:/tmp/
+    node2% echo 7375 > ~/droonga/state/serf_port
     node2% droonga-catalog-modify-replicas  --dataset=Starbucks \
                                             --add-hosts="" \
                                             --remove-hosts="192.168.100.50,192.168.100.51" \
@@ -95,8 +96,8 @@ droonga-engineは以下の挙動になるよう変更を行っておく。
 
 この時点で、
 
- * node2はクラスタ構成が違うので、実際にはノードとして動作しない。
- * node2は、生存ノードから見た時は死んだノードとして扱われるようになる。
+ * node2はserfの監視ポートが違う(7375)ので、元のクラスタから見たらノードとして動作しない。
+ * node2は、node0, node1から見た時は死んだノードとして扱われるようになる。
  * node2自身から見た時は、node2だけのクラスタとなっている。
  * 生存ノードからnode2へ配送される予定だったwriteなメッセージが、バッファに溜まり始める。
 
@@ -109,6 +110,7 @@ node1のcatalog.jsonをクラスタから切り離す。
 
 node1のノード構成を変更する。
 
+    node1% echo 7374 > ~/droonga/state/serf_port
     node1% droonga-catalog-modify-replicas  --dataset=Starbucks \
                                             --add-hosts="" \
                                             --remove-hosts=192.168.100.50,192.168.100.52 \
@@ -117,10 +119,10 @@ node1のノード構成を変更する。
 
 この時点で、
 
- * node1はクラスタ構成が違うので、実際にはノードとして動作しない。
- * node1は、生存ノードから見た時は死んだノードとして扱われるようになる。
+ * node1はserfの監視ポートが違う(7374)ので、元のクラスタから見たらノードとして動作しない。
+ * node1は、node0から見た時は死んだノードとして扱われるようになる。
  * node1自身から見た時は、node1だけのクラスタとなっている。
- * 生存ノードからnode1へ配送される予定だったwriteなメッセージが、バッファに溜まり始める。
+ * node0からnode1へ配送される予定だったwriteなメッセージが、バッファに溜まり始める。
 
 
 ## step3: node1からnode2へデータを複製する。
@@ -130,8 +132,6 @@ drndumpでデータを複製する。
     node1% drndump --host=192.168.100.51 \
                    --dataset=Starbacks | \
              droonga-client --host=192.168.100.52
-
-※droonga-requestコマンドが標準入力からjsonsを受け取れる前提。
 
 ※step2, step3を1操作で行うコマンドの案
 
@@ -155,6 +155,12 @@ drndumpでデータを複製する。
     node0% scp catalog.json 192.168.100.52:~/droonga/staging-catalog/
 
 droonga-engineが自動的に新しいcatalog.jsonを認識する。
+
+しかし、node1とnode2はserfのポート番号が違うため、まだ生存ノードから見たら死んだノード扱いになっている。
+そこで、serfのポート番号を元に戻す。
+
+    node1% echo 7373 > ~/droonga/state/serf_port
+    node2% echo 7373 > ~/droonga/state/serf_port
 
 ここで、node1とnode2は、生存ノードから見た時に、ステータスが「死んでいるノード」から「復帰中のノード」に切り替わる。
 
